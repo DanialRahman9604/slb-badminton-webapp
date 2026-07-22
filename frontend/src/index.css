@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* --- SLB COURT PALETTE --- */
+    --slb-bg: #0a1410;              /* night-gymnasium near-black, green undertone */
+    --slb-bg-raised: #101c16;
+    --slb-text: #f4f7ed;            /* chalk white */
+    --slb-muted: #8fa394;           /* faded court-line grey-green */
+    --slb-accent-lime: #d4ff3f;     /* shuttlecock feather / high-vis line */
+    --slb-accent-amber: #e8a857;    /* wood floor */
+    --slb-accent-crimson: #ff4d5e;  /* live / urgent marker */
+  }
+
+  body {
+    background-color: var(--slb-bg);
+    color: var(--slb-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: 'Bebas Neue', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* --- FORM INPUTS (dark, consistent across the whole app) --- */
+  input, select, textarea {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--slb-text) !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    border-color: rgba(212, 255, 63, 0.5) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 0 0 4px rgba(212, 255, 63, 0.12) !important;
+    transform: translateY(-1px);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(244, 247, 237, 0.35) !important;
+  }
+
+  input:disabled, select:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+  }
+
+  /* Native <option> popups are OS-rendered and mostly ignore our theme —
+     keep them legible against a light system dropdown regardless. */
+  select option {
+    background: #101c16;
+    color: #f4f7ed;
+  }
+}
+
+@layer components {
+  /* --- UNIVERSAL GLASS PANEL --- */
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .modern-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+    @apply rounded-2xl transition-all duration-300;
+  }
+
+  .modern-card:hover {
+    border-color: rgba(212, 255, 63, 0.2);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Scoreboard-style stat figure */
+  .stat-figure {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+    color: var(--slb-accent-lime);
+    letter-spacing: 0.02em;
+  }
+
+  /* --- BUTTONS --- */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    padding: 0.65rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    background: var(--slb-accent-lime);
+    color: #0a1410;
+    box-shadow: 0 4px 20px -4px rgba(212,255,63,0.35);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    padding: 0.65rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    background: var(--slb-accent-amber);
+    color: #0a1410;
+    box-shadow: 0 4px 20px -4px rgba(232,168,87,0.3);
+  }
+  .btn-secondary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--slb-text);
+  }
+  .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.07); }
+  .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: var(--slb-muted);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+}
+
+@layer utilities {
+  /* --- AMBIENT DRIFT --- */
+  .animate-court-drift {
+    animation: court-drift 14s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animation-delay-3000 {
+    animation-delay: 3s;
+  }
+
+  @keyframes court-drift {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(-24px, 26px) scale(1.06); }
+    100% { transform: translate(18px, -18px) scale(0.96); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-court-drift,
+    .animate-pulse {
+      animation: none !important;
+    }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 255, 63, 0.12);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 255, 63, 0.22);
+  }
+}

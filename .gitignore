@@ -1,0 +1,18 @@
+.vercel
+
+# Environment files (Secrets)
+.env
+.env.local
+*.env
+
+# Node / React
+node_modules/
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.db
